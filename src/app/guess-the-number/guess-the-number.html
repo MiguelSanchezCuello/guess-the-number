@@ -1,0 +1,30 @@
+<div class="game-container">
+  <h1>Guess The Number</h1>
+  <p>A number between 1 and 100.</p>
+  <div *ngIf="!gameOver">
+    <p>Make your guess!</p>
+    <label for="guess">Your Guess:</label>
+    <input
+      id="guess"
+      type="number"
+      [(ngModel)]="userGuess"
+      [disabled]="gameOver"
+      placeholder="Enter a number"
+      min="1"
+      max="100"
+    />
+    <button (click)="submitGuess()" [disabled]="userGuess === null || !isValidGuess(userGuess)">
+      Submit Guess
+    </button>
+
+    <p>Attempts Left: {{ attemptsLeft }}</p>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="feedback">
+    <p [ngClass]="feedbackMessage.includes('Congratulations') ? 'correct' : 'incorrect'">{{ feedbackMessage }}</p>
+  </div>
+
+  <div *ngIf="gameOver" class="game-over">
+    <button (click)="resetGame()">Play Again</button>
+  </div>
+</div>

@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { GuessTheNumber } from './guess-the-number/guess-the-number';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [GuessTheNumber],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('guess-the-number');
+  title = 'guess-the-number';
 }
